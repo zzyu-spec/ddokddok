@@ -95,6 +95,9 @@
     document.title = (latest ? '오늘의 상식' : '지난 상식') + ' · ' + e.q;
     var chip = el('span', { class: 'chip', style: 'background:' + lk.tint + ';color:' + lk.ink }, [svgIcon(lk.icon, lk.ink), el('span', { text: e.field })]);
     var bg = el('section', { class: 'box' }, [el('h2', { class: 'label', text: '배경' })].concat((e.background || []).map(function (t) { return el('p', { text: t }); })));
+    var ex = (e.examples && e.examples.length) ? el('section', { class: 'box' }, [
+      el('h2', { class: 'label', text: '예문' }),
+      el('ul', { class: 'examples' }, e.examples.map(function (t) { return el('li', { text: t }); }))]) : null;
     var memo = e.remember ? el('section', { class: 'box memo', style: 'background:' + lk.tint }, [
       el('h2', { class: 'label', text: '기억할 점', style: 'color:' + lk.ink }), el('p', { text: e.remember })]) : null;
     var others = list.filter(function (x) { return x.date !== e.date; }).slice(0, 6);
@@ -112,7 +115,7 @@
         el('span', { class: 'a', text: e.a }),
         e.summary ? el('span', { class: 's', text: e.summary }) : null
       ]),
-      bg, memo, related(e.related),
+      bg, ex, memo, related(e.related),
       others.length ? el('div', { class: 'sec-head' }, [el('h2', { text: '지난 상식' }), el('a', { href: 'archive.html', text: '전체 보기' })]) : null,
       others.length ? el('div', { class: 'list' }, others.map(row)) : null
     ].filter(Boolean);
