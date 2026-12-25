@@ -112,7 +112,7 @@
       el('section', { class: 'hero' }, [chip, el('h1', { text: e.q })]),
       el('div', { class: 'answer' }, [
         el('span', { class: 'label', text: '정답' }),
-        el('span', { class: 'a', text: e.a }),
+        el('span', { class: e.a.length > 10 ? 'a long' : 'a', text: e.a }),
         e.summary ? el('span', { class: 's', text: e.summary }) : null
       ]),
       bg, ex, memo, related(e.related),
