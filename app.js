@@ -69,6 +69,13 @@
   function week(list, sel, go) {
     var have = {}; list.forEach(function (x) { have[x.date] = x; });
     var s = toDate(sel); var start = new Date(s); start.setDate(s.getDate() - s.getDay());
+    var end = new Date(start); end.setDate(start.getDate() + 7);
+    var sKey = key(start), eKey = key(end);
+    var before = list.filter(function (x) { return x.date < sKey; })[0];
+    var afterList = list.filter(function (x) { return x.date >= eKey; });
+    var after = afterList[afterList.length - 1];
+    var prev = before ? function () { go(before.date, true); } : null;
+    var next = after ? function () { go(after.date, true); } : null;
     var cells = [];
     for (var i = 0; i < 7; i++) {
       var d = new Date(start); d.setDate(start.getDate() + i);
@@ -83,7 +90,20 @@
         el('span', { class: 'p', style: 'background:' + (it && !on ? ink(it.field) : 'transparent') })
       ]));
     }
-    return el('div', { class: 'week' }, cells);
+    var strip = el('div', { class: 'week' }, cells);
+    var x0 = null, y0 = null;
+    strip.addEventListener('touchstart', function (ev) { var t = ev.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+    strip.addEventListener('touchend', function (ev) {
+      if (x0 === null) return;
+      var t = ev.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+      if (dx > 0 && prev) prev(); else if (dx < 0 && next) next();
+    });
+    return el('div', { class: 'weekbar' }, [
+      el('button', { type: 'button', class: 'wk', 'aria-label': '지난 주', disabled: !prev, onclick: prev, text: '‹' }),
+      strip,
+      el('button', { type: 'button', class: 'wk', 'aria-label': '다음 주', disabled: !next, onclick: next, text: '›' })
+    ]);
   }
 
   function renderDay(app, list, e, go) {

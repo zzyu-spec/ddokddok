@@ -30,11 +30,14 @@ h1,h2,h3,p{margin:0}
 .top .date{font-size:13px;font-weight:400;color:var(--muted);text-align:right}
 .top a.link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:400;color:var(--muted)}
 
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.weekbar{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:2px;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.wk{width:28px;height:44px;padding:0;border:0;background:transparent;font-size:22px;font-weight:300;line-height:1;cursor:pointer}
+.wk:disabled{color:var(--off);cursor:default}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;touch-action:pan-y}
 .week button{display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 0;border:0;background:transparent;cursor:pointer}
 .week button:disabled{cursor:default}
 .week .w{font-size:12px;font-weight:400;color:var(--muted)}
-.week .n{width:36px;height:36px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:500}
+.week .n{width:34px;height:34px;border-radius:17px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:500}
 .week button:disabled .n{font-weight:300;color:var(--off)}
 .week button[aria-current="date"] .n{background:var(--accent);color:var(--onacc);font-weight:600}
 .week .p{width:5px;height:5px;border-radius:3px}
