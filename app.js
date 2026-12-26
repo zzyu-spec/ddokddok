@@ -110,7 +110,7 @@
     var asc = list.slice().reverse().map(function (x) { return x.date; });
     var i = asc.indexOf(e.date);
     var older = i > 0 ? asc[i - 1] : null, newer = i < asc.length - 1 ? asc[i + 1] : null;
-    document.title = i === asc.length - 1 ? '똑똑' : '똑똑 · ' + full(e.date);
+    document.title = '똑똑';
     var navBtn = function (k, label, cls) {
       return k ? el('a', { class: cls, href: './?d=' + k, onclick: function (ev) { ev.preventDefault(); go(k, true); }, text: label })
                : el('span', { class: cls, text: label });
