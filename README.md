@@ -1,4 +1,4 @@
-# 오늘의 상식
+# 똑똑
 
 하루에 상식 하나를 질문과 정답으로 보여 주는 정적 사이트예요. GitHub Pages에서 그대로 돌아가요.
 
@@ -7,7 +7,7 @@
 - `index.html`: 오늘의 상식(가장 최근 날짜). `?d=2026-12-25`처럼 날짜를 붙이면 그날 상식을 보여 줘요.
 - `archive.html`: 지난 상식 전체 목록
 - `style.css`, `app.js`: 화면과 동작
-- `fonts/`: Paperlogy 400·500·600·700
+- `fonts/`: Paperlogy 300·400·500·600 (700은 쓰지 않음)
 - `data/index.json`: 전체 목록(최신순)
 - `data/YYYY-MM-DD.json`: 하루치 상식
 
