@@ -52,6 +52,10 @@ h1,h2,h3,p{margin:0}
 .qa .k{font-weight:600;color:var(--accent)}
 .qa.q{font-size:22px;line-height:1.45}
 .qa.q h1{font-size:22px;font-weight:600;line-height:1.45}
+.hanja{list-style:none;margin:0 0 0 30px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hanja li{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:12px;background:var(--bg)}
+.hanja .c{font-family:'Noto Serif KR','Noto Serif CJK KR','AppleMyungjo','Batang',serif;font-size:24px;font-weight:400;line-height:1.1;letter-spacing:0}
+.hanja .r{font-size:12px;font-weight:400;color:var(--muted);text-align:center}
 .qa.a{padding-top:14px;border-top:1px solid var(--line);font-size:18px;line-height:1.5}
 .qa.a .v{font-weight:500}
 .qa.a .s{grid-column:2;font-size:14px;font-weight:300;line-height:1.6;color:var(--muted)}

@@ -122,6 +122,9 @@
         el('article', { class: 'card' }, [
           el('div', { class: 'meta' }, [fieldTag(e.field), el('span', { class: 'no', text: 'No. ' + String(i + 1).padStart(3, '0') })]),
           el('div', { class: 'qa q' }, [el('span', { class: 'k', 'aria-hidden': 'true', text: 'Q.' }), el('h1', { text: e.q })]),
+          (e.hanja && e.hanja.length) ? el('ul', { class: 'hanja', 'aria-label': '한자 풀이' }, e.hanja.map(function (h) {
+            return el('li', null, [el('span', { class: 'c', lang: 'ko-Hani', text: h.char }), el('span', { class: 'r', text: h.read })]);
+          })) : null,
           el('div', { class: 'qa a' }, [
             el('span', { class: 'k', 'aria-hidden': 'true', text: 'A.' }),
             el('span', { class: 'v', text: e.a }),
